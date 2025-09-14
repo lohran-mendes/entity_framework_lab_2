@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace entity_framework_lab_2;
 
 public class Program
@@ -5,6 +7,9 @@ public class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+        
+        builder.Services.AddDbContext<DAL.Contexto>(options =>
+            options.UseSqlite(builder.Configuration.GetConnectionString("ConexaoPadrao")));
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
